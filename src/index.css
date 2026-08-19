@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-abyss-950: #060c13;
+  --color-abyss-900: #0a1420;
+  --color-abyss-850: #0d1a28;
+  --color-abyss-800: #122133;
+  --color-edge: #1c3049;
+  --color-edge-soft: #152538;
+
+  --color-mist-100: #e6eff7;
+  --color-mist-300: #b8cbdc;
+  --color-mist-500: #7d96ac;
+  --color-mist-600: #5b7488;
+
+  --color-signal-300: #86f2de;
+  --color-signal-400: #40e2c6;
+  --color-signal-500: #1ec9ac;
+  --color-signal-600: #0f9c85;
+
+  --color-radar-300: #93cdff;
+  --color-radar-400: #5fb1ff;
+  --color-radar-500: #2f8fe6;
+
+  --color-ember-300: #ffd08a;
+  --color-ember-400: #ffb454;
+  --color-ember-500: #f59a23;
+
+  --color-flare-300: #ff9d92;
+  --color-flare-400: #ff6f61;
+  --color-flare-500: #ef4444;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--color-abyss-950);
+  color: var(--color-mist-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 15% -10%, rgba(30, 201, 172, 0.09), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 95% 0%, rgba(255, 180, 84, 0.06), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 60% 110%, rgba(47, 143, 230, 0.07), transparent 60%),
+    linear-gradient(rgba(125, 150, 172, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 150, 172, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(64, 226, 198, 0.28);
+  color: #eafffa;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1c3049 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #1c3049;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* HUD corner brackets */
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 2;
+}
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--color-signal-500);
+  border-left: 1.5px solid var(--color-signal-500);
+  opacity: 0.85;
+}
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--color-signal-500);
+  border-right: 1.5px solid var(--color-signal-500);
+  opacity: 0.85;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateY(-30%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1200%);
+    opacity: 0;
+  }
+}
+.animate-sweep {
+  animation: sweep 7.5s linear infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.animate-ping-soft {
+  animation: ping-soft 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    rgba(28, 48, 73, 0.5) 25%,
+    rgba(93, 116, 136, 0.28) 50%,
+    rgba(28, 48, 73, 0.5) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+@keyframes blink-cursor {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.animate-blink {
+  animation: blink-cursor 1.1s step-end infinite;
+}
+
+@keyframes shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+.animate-shake {
+  animation: shake-x 0.36s ease-in-out;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(64, 226, 198, 0.55);
+  outline-offset: 1px;
+}
